@@ -91,7 +91,21 @@ const STATUS_STYLE: Record<string, { color: number; mark: string }> = {
 	verified: { color: 32, mark: "✔" },
 };
 
-/** Compact, aligned listing grouped by kind; summaries are cut to the terminal width when attached to one. */
+/** Greedy word wrap to `room` columns; no wrapping when the room is too small or unbounded. */
+function wrap(text: string, room: number): string[] {
+	if (!(room > 20) || text.length <= room) return [text];
+	const lines: string[] = [];
+	let current = "";
+	for (const word of text.split(" ")) {
+		if (current && current.length + 1 + word.length > room) {
+			lines.push(current);
+			current = word;
+		} else current = current ? `${current} ${word}` : word;
+	}
+	return [...lines, current];
+}
+
+/** Compact, aligned listing grouped by kind; summaries wrap at the terminal width when attached to one. */
 function table(rows: Entry[]): string {
 	if (rows.length === 0) return "No entries.";
 	const tty = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
@@ -100,6 +114,7 @@ function table(rows: Entry[]): string {
 	const nameWidth = Math.max(...rows.map(entry => entry.name.length));
 	const statusWidth = Math.max(...rows.map(entry => entry.status.length)) + 2;
 	const room = width - (2 + nameWidth + 2 + statusWidth + 2);
+	const indent = 2 + nameWidth + 2 + statusWidth + 2;
 	const out: string[] = [];
 	for (const kind of KINDS) {
 		const group = rows.filter(entry => entry.kind === kind);
@@ -107,9 +122,10 @@ function table(rows: Entry[]): string {
 		out.push(`${out.length ? "\n" : ""}${paint("1;4", kind)} ${paint(2, `(${group.length})`)}`);
 		for (const entry of group) {
 			const style = STATUS_STYLE[entry.status] ?? { color: 0, mark: "?" };
-			const summary = room > 20 && entry.summary.length > room ? `${entry.summary.slice(0, room - 1).trimEnd()}…` : entry.summary;
+			const [first, ...rest] = wrap(entry.summary, room);
 			const status = `${style.mark} ${entry.status}`.padEnd(statusWidth);
-			out.push(`  ${paint(1, entry.name.padEnd(nameWidth))}  ${paint(style.color, status)}  ${paint(2, summary)}`);
+			out.push(`  ${paint(1, entry.name.padEnd(nameWidth))}  ${paint(style.color, status)}  ${paint(2, first)}`);
+			for (const more of rest) out.push(`${" ".repeat(indent)}${paint(2, more)}`);
 		}
 	}
 	return out.join("\n");
