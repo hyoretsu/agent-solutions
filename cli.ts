@@ -85,6 +85,36 @@ function score(entry: Entry, terms: string[]): number {
 
 const line = (entry: Entry) => `- [${entry.kind}] **${entry.name}** (${entry.status}) — ${entry.summary} Use when: ${entry.use_when}`;
 
+const STATUS_STYLE: Record<string, { color: number; mark: string }> = {
+	"seen-in-use": { color: 36, mark: "●" },
+	unverified: { color: 33, mark: "○" },
+	verified: { color: 32, mark: "✔" },
+};
+
+/** Compact, aligned listing grouped by kind; summaries are cut to the terminal width when attached to one. */
+function table(rows: Entry[]): string {
+	if (rows.length === 0) return "No entries.";
+	const tty = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
+	const paint = (code: number | string, text: string) => (tty ? `\x1b[${code}m${text}\x1b[0m` : text);
+	const width = process.stdout.isTTY ? (process.stdout.columns ?? 100) : Number.POSITIVE_INFINITY;
+	const nameWidth = Math.max(...rows.map(entry => entry.name.length));
+	const statusWidth = Math.max(...rows.map(entry => entry.status.length)) + 2;
+	const room = width - (2 + nameWidth + 2 + statusWidth + 2);
+	const out: string[] = [];
+	for (const kind of KINDS) {
+		const group = rows.filter(entry => entry.kind === kind);
+		if (group.length === 0) continue;
+		out.push(`${out.length ? "\n" : ""}${paint("1;4", kind)} ${paint(2, `(${group.length})`)}`);
+		for (const entry of group) {
+			const style = STATUS_STYLE[entry.status] ?? { color: 0, mark: "?" };
+			const summary = room > 20 && entry.summary.length > room ? `${entry.summary.slice(0, room - 1).trimEnd()}…` : entry.summary;
+			const status = `${style.mark} ${entry.status}`.padEnd(statusWidth);
+			out.push(`  ${paint(1, entry.name.padEnd(nameWidth))}  ${paint(style.color, status)}  ${paint(2, summary)}`);
+		}
+	}
+	return out.join("\n");
+}
+
 function validate(entries: Entry[]): string[] {
 	const problems: string[] = [];
 	const names = new Set<string>();
@@ -137,8 +167,11 @@ switch (command) {
 		break;
 	}
 	case "list": {
-		const rows = args[0] ? entries.filter(entry => entry.kind === args[0]) : entries;
-		console.log(rows.map(line).join("\n"));
+		const full = args.includes("--full");
+		const kind = args.find(arg => !arg.startsWith("--"));
+		if (kind && !(KINDS as readonly string[]).includes(kind)) throw new Error(`unknown kind "${kind}" (${KINDS.join(", ")})`);
+		const rows = kind ? entries.filter(entry => entry.kind === kind) : entries;
+		console.log(full ? rows.map(line).join("\n") : table(rows));
 		break;
 	}
 	case "index": {
@@ -160,6 +193,6 @@ switch (command) {
 		break;
 	}
 	default:
-		console.error("usage: solutions.ts <search|show|list|index|validate|check-public> [args]");
+		console.error("usage: solutions.ts <search|show|list [kind] [--full]|index|validate|check-public> [args]");
 		process.exit(2);
 }

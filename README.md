@@ -12,7 +12,7 @@ bunx @hyoretsu/agent-solutions show signed-webhook-hmac
 bunx @hyoretsu/agent-solutions list recipe
 ```
 
-Commands: `search <terms...>` (ranked; Portuguese and English tags), `show <name>`, `list [kind]`,
+Commands: `search <terms...>` (ranked; Portuguese and English tags), `show <name>`, `list [kind] [--full]` (compact table by kind; `--full` for the long format),
 `index` (rebuild `INDEX.md`), `validate`, `check-public` (validate + no local paths/secrets + every entry has an
 `## Example`). Set `AGENT_SOLUTIONS_DIR` to point the CLI at another checkout of the catalogue.
 
