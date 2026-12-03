@@ -1,7 +1,7 @@
 {
 	"name": "@hyoretsu/agent-solutions",
 	"description": "A searchable catalogue of reusable solutions (APIs, providers, libraries, frameworks and recipes with sanitized code examples) for coding agents and developers.",
-	"version": "0.1.0",
+	"version": "1.0.1",
 	"keywords": [
 		"agents",
 		"ai",
