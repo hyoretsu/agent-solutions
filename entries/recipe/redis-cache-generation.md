@@ -10,7 +10,7 @@ source: original implementation (code not published)
 ---
 - Entries live under `cache:<scope>:<generation>:<key>`; `invalidate(scope)` just `INCR`s the scope's generation. A fill writes only if the generation is still the one it read (checked atomically in a Lua `EVAL`), so a stale concurrent fill can never repopulate a new generation. Any Redis failure falls back to the loader (PostgreSQL); invalidation retries can travel over RabbitMQ. TTL from `CACHE_TTL_SECONDS` (default 60).
 - A Redis mirror of Better Auth sessions (secondary storage) must never authorize a session revoked in the database.
-- Worker writes: a `beginWrite` takes one token across several owners with per-owner fence keys and renews its lease periodically; a rolled-back transaction keeps the fence ("retain"), while network-bound work uses a fence-only variant ("invalidate") with no open transaction. Older simpler option: [[cache-values-with-ttl]]. Cheaper budget guard: [[redis-latency-budget]].
+- Worker writes: a `beginWrite` takes one token across several owners with per-owner fence keys and renews its lease periodically; a rolled-back transaction keeps the fence ("retain"), while network-bound work uses a fence-only variant ("invalidate") with no open transaction. Older simpler option: [[cache-values]]. Cheaper budget guard: [[redis-latency-budget]].
 
 ## Example
 

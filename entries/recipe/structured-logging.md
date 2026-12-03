@@ -1,8 +1,8 @@
 ---
-name: structured-logging-loki-otlp
+name: structured-logging
 kind: recipe
-summary: "Structured logs to Loki or an OTLP collector (Pino or OpenTelemetry). Hint: @hyoretsu/providers/logging already implements it; reuse it."
-use_when: Add structured logging shipped to Loki or OTLP. Hint: use the existing @hyoretsu/providers/logging.
+summary: "Structured logging behind one interface (Pino to Loki, or OpenTelemetry OTLP). Hint: @hyoretsu/providers/logging already implements it; reuse it."
+use_when: Add structured logging and choose the sink by env. Hint: use the existing @hyoretsu/providers/logging.
 tags: [logging, logs, pino, loki, otlp, opentelemetry, observability, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

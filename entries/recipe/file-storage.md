@@ -1,8 +1,8 @@
 ---
-name: s3-file-storage
+name: file-storage
 kind: recipe
-summary: "Upload/delete files and build URLs in S3 from Bun. Hint: @hyoretsu/providers/storage already implements it; reuse it."
-use_when: Store user uploads/media in an S3 bucket from a Bun backend. Hint: use the existing @hyoretsu/providers/storage.
+summary: "Upload, delete and build URLs for files behind one interface (S3 driver today, Bun). Hint: @hyoretsu/providers/storage already implements it; reuse it."
+use_when: Store user uploads/media and serve them by URL from a Bun backend. Hint: use the existing @hyoretsu/providers/storage.
 tags: [storage, s3, upload, files, media, bucket, arquivos, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

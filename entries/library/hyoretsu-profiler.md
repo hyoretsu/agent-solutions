@@ -8,7 +8,7 @@ status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/hyoretsu/npm-packages/tree/main/packages/profiler
 ---
-Entry points: `createProfiler`, `startProfiling`, `optionsFromEnv`; subpaths `./preload`, `./opentelemetry`, `./exporters`, `./pprof`. Logs are separate: [[structured-logging-loki-otlp]]. The enki project also has an `observability` package.
+Entry points: `createProfiler`, `startProfiling`, `optionsFromEnv`; subpaths `./preload`, `./opentelemetry`, `./exporters`, `./pprof`. Logs are separate: [[structured-logging]]. The enki project also has an `observability` package.
 
 ## Example
 

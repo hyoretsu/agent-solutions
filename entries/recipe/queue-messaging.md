@@ -1,8 +1,8 @@
 ---
-name: queue-messaging-rabbitmq-kafka
+name: queue-messaging
 kind: recipe
-summary: "Publish/consume queue messages on RabbitMQ or Kafka behind one interface. Hint: @hyoretsu/providers/messaging already implements it; reuse it."
-use_when: Add queue/event messaging and swap RabbitMQ and Kafka without touching callers. Hint: use the existing @hyoretsu/providers/messaging.
+summary: "Publish/subscribe messages on a topic behind one interface (RabbitMQ and Kafka drivers). Hint: @hyoretsu/providers/messaging already implements it; reuse it."
+use_when: Add queue/event messaging and swap brokers without touching callers. Hint: use the existing @hyoretsu/providers/messaging.
 tags: [messaging, queue, rabbitmq, amqp, kafka, events, broker, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

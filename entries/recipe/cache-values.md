@@ -1,8 +1,8 @@
 ---
-name: cache-values-with-ttl
+name: cache-values
 kind: recipe
-summary: "Cache values with a TTL in Redis. Hint: @hyoretsu/providers/cache already implements it; reuse it, do not call ioredis directly."
-use_when: Cache values with TTL (seconds or ISO 8601 duration). Hint: use the existing @hyoretsu/providers/cache instead of writing a Redis cache layer.
+summary: "Cache values with an optional TTL behind one interface (Redis driver today). Hint: @hyoretsu/providers/cache already implements it; reuse it."
+use_when: Cache values with TTL (seconds or ISO 8601 duration). Hint: use the existing @hyoretsu/providers/cache instead of writing a cache layer.
 tags: [cache, redis, ttl, expiration, ioredis, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

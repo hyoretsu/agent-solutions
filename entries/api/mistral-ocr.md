@@ -9,7 +9,7 @@ checked: 2026-12-01
 source: https://docs.mistral.ai/capabilities/document_ai/
 ---
 - `POST https://api.mistral.ai/v1/ocr`, model `mistral-ocr-latest`, `document_annotation_format` plus a prompt for the schema; env `MISTRAL_API_KEY`.
-- Flow: merge uploaded images/PDFs into one PDF (`pdf-lib`), upload to S3 through [[s3-file-storage]], pass a signed URL as `document_url`. Call with no client timeout (slow) and map HTTP errors to a domain error. Offline alternative: [[pdf-ocr-import]].
+- Flow: merge uploaded images/PDFs into one PDF (`pdf-lib`), upload to S3 through [[file-storage]], pass a signed URL as `document_url`. Call with no client timeout (slow) and map HTTP errors to a domain error. Offline alternative: [[pdf-ocr-import]].
 
 ## Example
 
