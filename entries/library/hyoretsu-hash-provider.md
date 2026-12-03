@@ -1,6 +1,6 @@
 ---
 name: hyoretsu-hash-provider
-kind: provider
+kind: library
 summary: "Hash and compare passwords (bcrypt/bcryptjs): already solved by the existing @hyoretsu/providers/hash; reuse it."
 use_when: Hash and verify passwords. Check this existing provider first; it swaps native bcrypt for pure-JS bcryptjs where native builds fail.
 tags: [hash, password, bcrypt, bcryptjs, senha, provider, hyoretsu]

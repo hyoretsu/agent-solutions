@@ -1,6 +1,6 @@
 ---
 name: hyoretsu-cache-provider
-kind: provider
+kind: library
 summary: "Cache values with a TTL (Redis): already solved by the existing @hyoretsu/providers/cache; reuse it, don't call ioredis directly."
 use_when: Cache values with TTL (seconds or ISO 8601 duration). Check this existing provider first and reuse it instead of writing a Redis cache layer.
 tags: [cache, redis, ttl, expiration, ioredis, provider, hyoretsu]

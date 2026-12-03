@@ -1,6 +1,6 @@
 ---
 name: stripe-polar-subscriptions
-kind: provider
+kind: recipe
 summary: Payment microservice with a provider factory (Stripe, Polar.sh), periodic reconciliation and seat billing rules.
 use_when: Subscriptions or per-seat billing behind a swappable payment provider.
 tags: [stripe, polar, assinatura, billing, seats, reconciliacao, dunning, factory]

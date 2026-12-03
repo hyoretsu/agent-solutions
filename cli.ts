@@ -9,7 +9,7 @@ const ROOT = process.env.AGENT_SOLUTIONS_DIR
 	: existsSync(join(import.meta.dirname, "entries"))
 		? import.meta.dirname
 		: join(import.meta.dirname, "..");
-const KINDS = ["api", "provider", "library", "framework", "recipe"] as const;
+const KINDS = ["api", "library", "framework", "recipe"] as const;
 const STATUSES = ["verified", "seen-in-use", "unverified"] as const;
 
 interface Entry {

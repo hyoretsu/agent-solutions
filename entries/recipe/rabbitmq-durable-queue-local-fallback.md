@@ -1,6 +1,6 @@
 ---
 name: rabbitmq-durable-queue-local-fallback
-kind: provider
+kind: recipe
 summary: RabbitMQ publisher with confirms and an inline idempotent fallback when the broker is down.
 use_when: Durable background processing with retries and a dead-letter queue that must still work if the broker is unavailable.
 tags: [rabbitmq, fila, webhook, dead-letter, retry, amqp, fallback, idempotente]

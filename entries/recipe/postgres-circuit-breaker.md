@@ -1,6 +1,6 @@
 ---
 name: postgres-circuit-breaker
-kind: provider
+kind: recipe
 summary: Circuit breaker stored in Postgres (per provider and operation) with fence tokens, leases and half-open probes.
 use_when: Stop hammering a failing external provider across replicas when Redis is not available.
 tags: [circuit-breaker, resiliencia, postgres, prisma, nest, lease, half-open, fallback]

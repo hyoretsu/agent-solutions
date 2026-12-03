@@ -1,6 +1,6 @@
 ---
 name: redis-cache-generation
-kind: provider
+kind: recipe
 summary: Redis cache with generation keys, PG fallback, RabbitMQ invalidation and Better Auth secondary storage.
 use_when: A cache that stays correct under concurrent fills/invalidations, or a Redis mirror of auth sessions.
 tags: [redis, cache, invalidacao, generation, better-auth, session, secondary-storage]

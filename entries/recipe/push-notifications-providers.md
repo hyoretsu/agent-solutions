@@ -1,6 +1,6 @@
 ---
 name: push-notifications-providers
-kind: provider
+kind: recipe
 summary: Web Push (VAPID), FCM v1 and APNs without Firebase SDKs, including Tauri apps.
 use_when: Send push notifications to web, Android and iOS from a backend.
 tags: [push, notificacao, fcm, apns, vapid, web-push, tauri, android, ios]

@@ -1,6 +1,6 @@
 ---
 name: redis-fail-soft-cache
-kind: provider
+kind: recipe
 summary: ioredis wrapper that degrades silently when Redis is down.
 use_when: An optional cache that must never crash the app.
 tags: [redis, ioredis, cache, resiliente, nest, fail-soft]

@@ -1,6 +1,6 @@
 ---
 name: transactional-outbox-rabbitmq
-kind: provider
+kind: recipe
 summary: Outbox written in the DB transaction, leased by a publisher to RabbitMQ, with idempotent consumers and DLQ.
 use_when: Reliable at-least-once domain events or jobs after a DB write.
 tags: [outbox, fila, queue, rabbitmq, worker, idempotencia, dlq, eventos, unit-of-work]

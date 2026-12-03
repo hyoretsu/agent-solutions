@@ -1,6 +1,6 @@
 ---
 name: distributed-circuit-breaker
-kind: provider
+kind: recipe
 summary: Redis-backed circuit breaker (and Postgres lease slots) shared across workers/replicas.
 use_when: Protect calls to a flaky or rate-limited external API from cascading failures or concurrent hammering.
 tags: [circuit-breaker, resiliencia, disjuntor, redis, rate-limit, concorrencia, semaforo, external-api, fallback]
