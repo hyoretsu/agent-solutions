@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-hash-provider
 kind: provider
-summary: "@hyoretsu/providers/hash: generate and compare password hashes (bcrypt or bcryptjs)."
-use_when: Hash and verify passwords with a swappable driver (native bcrypt in prod, pure-JS bcryptjs where native builds fail).
+summary: "Hash and compare passwords (bcrypt/bcryptjs): already solved by the existing @hyoretsu/providers/hash; reuse it."
+use_when: Hash and verify passwords. Check this existing provider first; it swaps native bcrypt for pure-JS bcryptjs where native builds fail.
 tags: [hash, password, bcrypt, bcryptjs, senha, provider, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

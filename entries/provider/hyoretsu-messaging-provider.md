@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-messaging-provider
 kind: provider
-summary: "@hyoretsu/providers/messaging: publish/consume messages on RabbitMQ or Kafka."
-use_when: Add queue/event messaging behind an interface; swap RabbitMQ and Kafka without touching callers.
+summary: "Publish/consume queue messages (RabbitMQ or Kafka): already solved by the existing @hyoretsu/providers/messaging; reuse it."
+use_when: Add queue/event messaging behind an interface. Check this existing provider first; swap RabbitMQ and Kafka without touching callers.
 tags: [messaging, queue, rabbitmq, amqp, kafka, events, broker, provider, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

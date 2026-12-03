@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-profiler
 kind: library
-summary: "@hyoretsu/profiler: continuous CPU profiler for Node.js and Bun with Pyroscope/pprof export and trace-to-profile linking."
-use_when: Find CPU hot spots in a running Bun/Node service and ship profiles to Pyroscope or pprof.
+summary: "CPU profiling of a running Node/Bun service with Pyroscope/pprof export: already solved by the existing @hyoretsu/profiler."
+use_when: Find CPU hot spots in a running service. Check this first.
 tags: [profiler, profiling, cpu, pyroscope, pprof, performance, bun, node, opentelemetry, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

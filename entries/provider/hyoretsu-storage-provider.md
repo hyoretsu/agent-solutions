@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-storage-provider
 kind: provider
-summary: "@hyoretsu/providers/storage: upload, delete and build URLs for files in S3 storage (Bun runtime)."
-use_when: Store user uploads/media in an S3 bucket from a Bun backend, behind an interface.
+summary: "Upload/delete files and build URLs in S3 (Bun): already solved by the existing @hyoretsu/providers/storage; reuse it."
+use_when: Store user uploads/media in an S3 bucket from a Bun backend. Check this existing provider first.
 tags: [storage, s3, upload, files, media, bucket, arquivos, provider, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

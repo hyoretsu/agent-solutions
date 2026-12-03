@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-logging-provider
 kind: provider
-summary: "@hyoretsu/providers/logging: structured logging with Pino (Loki) or OpenTelemetry OTLP."
-use_when: Add structured logs shipped to Loki or an OTLP collector, behind a swappable provider.
+summary: "Structured logs to Loki or an OTLP collector: already solved by the existing @hyoretsu/providers/logging (Pino or OpenTelemetry); reuse it."
+use_when: Add structured logging shipped to Loki or OTLP. Check this existing provider first.
 tags: [logging, logs, pino, loki, otlp, opentelemetry, observability, provider, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

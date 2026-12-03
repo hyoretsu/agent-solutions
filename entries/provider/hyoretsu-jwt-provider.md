@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-jwt-provider
 kind: provider
-summary: "@hyoretsu/providers/jwt: sign and verify JWTs with jose or jsonwebtoken."
-use_when: Issue/verify JSON Web Tokens behind an interface with a swappable library.
+summary: "Sign and verify JWTs (jose/jsonwebtoken): already solved by the existing @hyoretsu/providers/jwt; reuse it."
+use_when: Issue or verify JSON Web Tokens. Check this existing provider first instead of wiring jose/jsonwebtoken by hand.
 tags: [jwt, token, jose, jsonwebtoken, auth, provider, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

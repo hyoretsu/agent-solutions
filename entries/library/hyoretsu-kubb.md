@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-kubb
 kind: library
-summary: "@hyoretsu/kubb: helpers to configure Kubb SDK generation and wrap the generated TanStack Query client."
-use_when: Generate a typed frontend SDK from an OpenAPI file and share one fetch/query client setup.
+summary: "Typed frontend SDK from OpenAPI with a shared TanStack Query client: already solved by the existing @hyoretsu/kubb helpers."
+use_when: Generate a typed SDK from an OpenAPI file and share one fetch/query client setup. Check this first.
 tags: [kubb, sdk, openapi, codegen, tanstack, react-query, client, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-react-hooks
 kind: library
-summary: "@hyoretsu/react-hooks: small React hooks (URL state, style injection)."
-use_when: Keep UI state in the URL query string or inject styles at runtime in React.
+summary: "React hooks for URL query-string state and runtime style injection: already in the existing @hyoretsu/react-hooks."
+use_when: Keep UI state in the URL or inject styles at runtime. Check this first.
 tags: [react, hooks, url, query-string, state, style, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

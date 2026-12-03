@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-decorators
 kind: library
-summary: "@hyoretsu/decorators: class-validator/class-transformer decorators, mostly for Nest.js."
-use_when: Nest.js DTOs that need optional/required query fields, multipart handling, or array/boolean transforms.
+summary: "Nest.js DTO validation/transform decorators (optional/required query fields, multipart, array/boolean transforms): already in the existing @hyoretsu/decorators."
+use_when: Nest.js DTOs needing optional/required query fields, multipart handling or array/boolean transforms. Check this first.
 tags: [decorators, nestjs, nest, dto, class-validator, class-transformer, multipart, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

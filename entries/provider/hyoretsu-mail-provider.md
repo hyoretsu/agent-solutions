@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-mail-provider
 kind: provider
-summary: "@hyoretsu/providers/mail: send email via Nodemailer (ethereal, gmail, smtp, sendgrid)."
-use_when: Send transactional email with a driver chosen by env, with Ethereal for local/dev.
+summary: "Send transactional email (Nodemailer: smtp, gmail, sendgrid, ethereal for dev): already solved by the existing @hyoretsu/providers/mail; reuse it."
+use_when: Send email with the driver chosen by env and Ethereal in dev. Check this existing provider first.
 tags: [mail, email, nodemailer, sendgrid, gmail, ethereal, smtp, provider, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

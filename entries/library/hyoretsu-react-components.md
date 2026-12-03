@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-react-components
 kind: library
-summary: "@hyoretsu/react-components: small visual React components (Button, Input, Modal, layout, SVG effects)."
-use_when: Need a simple generic component or decorative effect (glowing blur, sonar, text ring, svg gradient) in a personal project.
+summary: "Simple generic React components and decorative effects (Button, Input, Modal, glow, sonar, text ring): already in the existing @hyoretsu/react-components."
+use_when: Need a simple generic component or effect in a personal project. Check this first.
 tags: [react, components, ui, modal, button, input, glow, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

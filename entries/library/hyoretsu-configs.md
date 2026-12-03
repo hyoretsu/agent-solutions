@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-configs
 kind: library
-summary: "@hyoretsu/configs: shared lint/TypeScript/tooling configs for the user's projects."
-use_when: Bootstrapping a project's ESLint, Biome or tsconfig the same way as the others.
+summary: "Project ESLint/Biome/tsconfig setup: already shared in the existing @hyoretsu/configs; reuse it."
+use_when: Bootstrapping lint/TypeScript config the same way as the other projects.
 tags: [config, eslint, biome, tsconfig, lint, tooling, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

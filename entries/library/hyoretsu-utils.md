@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-utils
 kind: library
-summary: "@hyoretsu/utils: small TypeScript utility functions (math, formatting, geo, colors, time)."
-use_when: Need a common helper (clamp, haversine, phone formatting, title case, hex/rgba, time conversion, sleep, range) before writing one.
+summary: "Common TS helpers (clamp, haversine, phone formatting, title case, hex/rgba, time conversion, sleep, range): already in the existing @hyoretsu/utils; reuse before writing one."
+use_when: "Need a small common helper. Check @hyoretsu/utils first before writing one."
 tags: [utils, helpers, haversine, clamp, phone, capitalize, titlecase, hex, rgba, sleep, range, round, distance, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01

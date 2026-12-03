@@ -1,8 +1,8 @@
 ---
 name: hyoretsu-rn-components
 kind: library
-summary: "@hyoretsu/rn-components: React Native components used across the user's mobile projects."
-use_when: Starting a React Native screen/component in a personal project and wanting the shared pieces first.
+summary: "Shared React Native components for the user's mobile projects: already in the existing @hyoretsu/rn-components."
+use_when: Starting a React Native screen/component and wanting the shared pieces first.
 tags: [react-native, rn, expo, mobile, components, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01
