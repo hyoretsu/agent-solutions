@@ -1,9 +1,9 @@
 ---
-name: hyoretsu-jwt-provider
-kind: library
-summary: "Sign and verify JWTs (jose/jsonwebtoken): already solved by the existing @hyoretsu/providers/jwt; reuse it."
-use_when: Issue or verify JSON Web Tokens. Check this existing provider first instead of wiring jose/jsonwebtoken by hand.
-tags: [jwt, token, jose, jsonwebtoken, auth, provider, hyoretsu]
+name: sign-verify-jwt
+kind: recipe
+summary: "Sign and verify JWTs with jose/jsonwebtoken. Hint: @hyoretsu/providers/jwt already implements it; reuse it."
+use_when: Issue or verify JSON Web Tokens. Hint: use the existing @hyoretsu/providers/jwt instead of wiring jose/jsonwebtoken by hand.
+tags: [jwt, token, jose, jsonwebtoken, auth, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/hyoretsu/npm-packages/tree/main/packages/providers

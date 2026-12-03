@@ -8,7 +8,7 @@ status: seen-in-use
 checked: 2026-12-01
 source: https://www.npmjs.com/package/amqp-connection-manager
 ---
-- `amqp-connection-manager`, durable queues, persistent messages, publish timeout 10 s, prefetch 1, ack only after processing succeeds; 3 retries, then `<queue>.failed`. If the broker is down an in-memory queue runs the idempotent handler inline. A timed-out publish can still arrive later, so keep signature checks and atomic settlement guards. Env `RABBITMQ_URL`. See also [[transactional-outbox-rabbitmq]], [[hyoretsu-messaging-provider]].
+- `amqp-connection-manager`, durable queues, persistent messages, publish timeout 10 s, prefetch 1, ack only after processing succeeds; 3 retries, then `<queue>.failed`. If the broker is down an in-memory queue runs the idempotent handler inline. A timed-out publish can still arrive later, so keep signature checks and atomic settlement guards. Env `RABBITMQ_URL`. See also [[transactional-outbox-rabbitmq]], [[queue-messaging-rabbitmq-kafka]].
 
 ## Example
 

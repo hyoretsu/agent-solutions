@@ -1,9 +1,9 @@
 ---
-name: hyoretsu-logging-provider
-kind: library
-summary: "Structured logs to Loki or an OTLP collector: already solved by the existing @hyoretsu/providers/logging (Pino or OpenTelemetry); reuse it."
-use_when: Add structured logging shipped to Loki or OTLP. Check this existing provider first.
-tags: [logging, logs, pino, loki, otlp, opentelemetry, observability, provider, hyoretsu]
+name: structured-logging-loki-otlp
+kind: recipe
+summary: "Structured logs to Loki or an OTLP collector (Pino or OpenTelemetry). Hint: @hyoretsu/providers/logging already implements it; reuse it."
+use_when: Add structured logging shipped to Loki or OTLP. Hint: use the existing @hyoretsu/providers/logging.
+tags: [logging, logs, pino, loki, otlp, opentelemetry, observability, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/hyoretsu/npm-packages/tree/main/packages/providers

@@ -1,9 +1,9 @@
 ---
-name: hyoretsu-messaging-provider
-kind: library
-summary: "Publish/consume queue messages (RabbitMQ or Kafka): already solved by the existing @hyoretsu/providers/messaging; reuse it."
-use_when: Add queue/event messaging behind an interface. Check this existing provider first; swap RabbitMQ and Kafka without touching callers.
-tags: [messaging, queue, rabbitmq, amqp, kafka, events, broker, provider, hyoretsu]
+name: queue-messaging-rabbitmq-kafka
+kind: recipe
+summary: "Publish/consume queue messages on RabbitMQ or Kafka behind one interface. Hint: @hyoretsu/providers/messaging already implements it; reuse it."
+use_when: Add queue/event messaging and swap RabbitMQ and Kafka without touching callers. Hint: use the existing @hyoretsu/providers/messaging.
+tags: [messaging, queue, rabbitmq, amqp, kafka, events, broker, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/hyoretsu/npm-packages/tree/main/packages/providers

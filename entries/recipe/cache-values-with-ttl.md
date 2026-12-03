@@ -1,9 +1,9 @@
 ---
-name: hyoretsu-cache-provider
-kind: library
-summary: "Cache values with a TTL (Redis): already solved by the existing @hyoretsu/providers/cache; reuse it, don't call ioredis directly."
-use_when: Cache values with TTL (seconds or ISO 8601 duration). Check this existing provider first and reuse it instead of writing a Redis cache layer.
-tags: [cache, redis, ttl, expiration, ioredis, provider, hyoretsu]
+name: cache-values-with-ttl
+kind: recipe
+summary: "Cache values with a TTL in Redis. Hint: @hyoretsu/providers/cache already implements it; reuse it, do not call ioredis directly."
+use_when: Cache values with TTL (seconds or ISO 8601 duration). Hint: use the existing @hyoretsu/providers/cache instead of writing a Redis cache layer.
+tags: [cache, redis, ttl, expiration, ioredis, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/hyoretsu/npm-packages/tree/main/packages/providers

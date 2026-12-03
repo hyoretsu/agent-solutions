@@ -8,7 +8,7 @@ status: seen-in-use
 checked: 2026-12-01
 source: https://react.email
 ---
-Render `@react-email/components` templates to HTML and send them with [[hyoretsu-mail-provider]]. Pattern: an abstract `BaseEmail` with `subject`, `text`, optional async `html`, a `from` built from `MAIL_FROM`/`MAIL_USER`, and an injectable transport so tests need no SMTP.
+Render `@react-email/components` templates to HTML and send them with [[send-transactional-email]]. Pattern: an abstract `BaseEmail` with `subject`, `text`, optional async `html`, a `from` built from `MAIL_FROM`/`MAIL_USER`, and an injectable transport so tests need no SMTP.
 
 ## Example
 

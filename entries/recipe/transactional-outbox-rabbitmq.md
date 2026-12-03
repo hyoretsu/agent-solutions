@@ -9,7 +9,7 @@ checked: 2026-12-01
 source: original implementation (code not published)
 ---
 - Rows are claimed with `FOR UPDATE SKIP LOCKED` (batches of 25, 30 s lease token) and published via `amqplib`; on success `publishedAt` is set, on failure the lease clears and `availableAt` moves 5 s ahead. Consumers use transactional receipts, bounded retries and a DLQ; handlers must be idempotent.
-- Every queue/exchange/Redis key goes through a service-namespace helper. The outbox row stores an OTel `telemetryContext` so traces link across the queue. `afterCommit` is for best-effort effects only. Separate API and worker entrypoints. Complements [[hyoretsu-messaging-provider]].
+- Every queue/exchange/Redis key goes through a service-namespace helper. The outbox row stores an OTel `telemetryContext` so traces link across the queue. `afterCommit` is for best-effort effects only. Separate API and worker entrypoints. Complements [[queue-messaging-rabbitmq-kafka]].
 - Webhook-queue ops notes: publisher confirms with a 10 s timeout (a timed-out publish can still arrive later, so keep event signatures and atomic settlement guards); consumers use prefetch 1; after 3 attempts messages go to `<queue>.failed`, replayed manually; outbound notifications time out at 5 s; status polling every 5 s with its own overlap guard. See [[rabbitmq-durable-queue-local-fallback]] and [[sse-status-stream-db-recheck]].
 
 ## Example

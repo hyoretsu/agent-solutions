@@ -8,7 +8,7 @@ status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/redis/ioredis
 ---
-- `maxRetriesPerRequest: 1`, a 10 s retry strategy and a swallowed error event; env `REDIS_HOST`, `REDIS_PORT` (the port was hard-coded to 6379; read it from env instead). Older than [[hyoretsu-cache-provider]].
+- `maxRetriesPerRequest: 1`, a 10 s retry strategy and a swallowed error event; env `REDIS_HOST`, `REDIS_PORT` (the port was hard-coded to 6379; read it from env instead). Older than [[cache-values-with-ttl]].
 
 ## Example
 

@@ -1,9 +1,9 @@
 ---
-name: hyoretsu-mail-provider
-kind: library
-summary: "Send transactional email (Nodemailer: smtp, gmail, sendgrid, ethereal for dev): already solved by the existing @hyoretsu/providers/mail; reuse it."
-use_when: Send email with the driver chosen by env and Ethereal in dev. Check this existing provider first.
-tags: [mail, email, nodemailer, sendgrid, gmail, ethereal, smtp, provider, hyoretsu]
+name: send-transactional-email
+kind: recipe
+summary: "Send transactional email (smtp, gmail, sendgrid, ethereal for dev) via Nodemailer. Hint: @hyoretsu/providers/mail already implements it; reuse it."
+use_when: Send email with the driver chosen by env and Ethereal in dev. Hint: use the existing @hyoretsu/providers/mail.
+tags: [mail, email, nodemailer, sendgrid, gmail, ethereal, smtp, hyoretsu]
 status: seen-in-use
 checked: 2026-12-01
 source: https://github.com/hyoretsu/npm-packages/tree/main/packages/providers
