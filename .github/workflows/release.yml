@@ -1,0 +1,92 @@
+name: Release
+
+# Publishes whenever package.json's version has no matching git tag yet, then creates the
+# tag (v<version>) and a GitHub release. Bump "version" in package.json to ship a release.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish and tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: meta
+        run: |
+          echo "name=$(jq -r .name package.json)" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this version is already released
+        id: gate
+        env:
+          TAG: v${{ steps.meta.outputs.version }}
+        run: |
+          git fetch --tags --quiet
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG exists; nothing to release."
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: steps.gate.outputs.release == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Setup Bun
+        if: steps.gate.outputs.release == 'true'
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        if: steps.gate.outputs.release == 'true'
+        run: bun i --frozen-lockfile
+
+      - name: Validate entries
+        if: steps.gate.outputs.release == 'true'
+        run: bun run check
+
+      - name: Build
+        if: steps.gate.outputs.release == 'true'
+        run: bun run build
+
+      # npm Trusted Publishing (OIDC) needs npm >= 11.5.1; the runner's bundled npm is older.
+      - name: Update npm
+        if: steps.gate.outputs.release == 'true'
+        run: npm install -g npm@latest
+
+      - name: Publish to npm (skipped if the version is already on the registry)
+        if: steps.gate.outputs.release == 'true'
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on npm; only tagging."
+          else
+            bun run release
+          fi
+
+      - name: Create tag and GitHub release
+        if: steps.gate.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.meta.outputs.version }}
+        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes

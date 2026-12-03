@@ -1,0 +1,58 @@
+{
+	"name": "@hyoretsu/agent-solutions",
+	"description": "A searchable catalogue of reusable solutions (APIs, providers, libraries, frameworks and recipes with sanitized code examples) for coding agents and developers.",
+	"version": "0.1.0",
+	"keywords": [
+		"agents",
+		"ai",
+		"catalogue",
+		"claude-code",
+		"codex",
+		"cli",
+		"solutions"
+	],
+	"type": "module",
+	"bin": {
+		"agent-solutions": "dist/cli.js"
+	},
+	"files": [
+		"dist",
+		"entries",
+		"INDEX.md"
+	],
+	"bugs": {
+		"url": "https://github.com/hyoretsu/agent-solutions/issues",
+		"email": "hyoretsu@gmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/hyoretsu/agent-solutions.git"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "Aran Leite",
+		"email": "hyoretsu@gmail.com",
+		"url": "https://www.linkedin.com/in/aranleite"
+	},
+	"engines": {
+		"node": ">=20.11"
+	},
+	"packageManager": "bun@1.4.4",
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"scripts": {
+		"build": "tsup",
+		"check": "bun cli.ts check-public",
+		"check-types": "tsc --noEmit",
+		"index": "bun cli.ts index",
+		"prepublishOnly": "bun run check && bun run build",
+		"release": "npm publish --provenance --access public"
+	},
+	"devDependencies": {
+		"@types/node": "^25.5.0",
+		"tsup": "^8.5.1",
+		"typescript": "^6.0.3"
+	}
+}
